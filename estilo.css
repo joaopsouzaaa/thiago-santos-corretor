@@ -1,13 +1,13 @@
-/* Cores tiradas das fotos do Thiago: madeira escura, luz quente, camisa azul-marinho */
+/* Cores do Instagram do Thiago: faixa café dos posts dele, dourado das frases, creme e madeira */
 :root {
   --cafe: #1b1411;
   --cafe-fundo: #140e0c;
-  --luz: #dfc59b;
+  --luz: #f3d398;
   --ouro: #86602c;
   --creme: #f1ebe1;
   --texto: #f4eee4;
   --texto-suave: #c2b5a5;
-  --marinho: #121a33;
+  --espresso: #2f231e;
   --titulo: 'Newsreader', 'Palatino Linotype', Palatino, Georgia, serif;
   --corpo: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
   --sai: cubic-bezier(.16, 1, .3, 1);
@@ -59,7 +59,7 @@ main > section { scroll-margin-top: 64px; }
 .topo nav { display: flex; gap: 30px; margin-left: auto; }
 .topo nav a { padding: 12px 0; text-decoration: none; font-size: .94rem; color: var(--texto-suave); transition: color .3s; }
 .topo nav a:hover { color: var(--luz); }
-.botao.pequeno { min-height: 44px; padding: 0 18px; font-size: .94rem; background: transparent; color: var(--luz); border-color: rgb(223 197 155 / .55); }
+.botao.pequeno { min-height: 44px; padding: 0 18px; font-size: .94rem; background: transparent; color: var(--luz); border-color: rgb(243 211 152 / .55); }
 .botao.pequeno:hover { background: var(--luz); color: var(--cafe-fundo); }
 
 /* Abertura */
@@ -128,12 +128,12 @@ details[open] .abre img {
 .sobre p { color: var(--texto-suave); max-width: 42ch; }
 
 /* Vender, alugar, consórcio */
-.servicos { background: var(--marinho); padding: var(--respiro) 0; }
+.servicos { background: var(--espresso); padding: var(--respiro) 0; }
 .servicos h2 { max-width: 16ch; }
 .linhas { margin-top: clamp(40px, 5vw, 72px); }
 .linhas > div { display: grid; grid-template-columns: 1.1fr 1.35fr 176px; gap: 8px 56px; align-items: baseline; padding: 30px 0; border-top: 1px solid rgb(244 238 228 / .14); }
 .linhas h3 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); }
-.linhas p { color: #bcc1d1; max-width: 48ch; }
+.linhas p { color: var(--texto-suave); max-width: 48ch; }
 .linhas .fio-link { justify-self: start; color: var(--luz); }
 
 /* Instagram: celular com o perfil rolando */
