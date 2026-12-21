@@ -199,6 +199,13 @@ details[open] .abre img {
 
 @media (max-width: 360px) { .botao.pequeno span { display: none; } }
 
+/* A página vai surgindo ao rolar (site.js marca .surge e depois .visto) */
+@media (prefers-reduced-motion: no-preference) {
+  .surge { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--sai) var(--atraso, 0s), transform 1.1s var(--sai) var(--atraso, 0s), color .3s; }
+  .surge.foto { transform: none; clip-path: inset(0 0 100% 0); transition: opacity .6s var(--atraso, 0s), clip-path 1.4s var(--sai) var(--atraso, 0s); }
+  .surge.visto { opacity: 1; transform: none; clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

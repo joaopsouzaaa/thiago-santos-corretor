@@ -23,3 +23,25 @@ document.querySelector('.pausa').addEventListener('click', e => {
   e.target.textContent = parada ? 'Continuar animação' : 'Pausar animação';
   e.target.setAttribute('aria-pressed', parada);
 });
+
+// Recarregar a página sempre volta para o topo
+history.scrollRestoration = 'manual';
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  scrollTo({ top: 0, behavior: 'instant' });
+  addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }));
+}
+
+// A página vai surgindo ao rolar; o que entra junto aparece em sequência
+if ('IntersectionObserver' in window) {
+  const fotos = '.sobre-foto, .contato-foto';
+  const alvos = document.querySelectorAll(`.condominios h2, .condominios .intro, .lista summary, ${fotos}, .sobre-texto > *, .servicos h2, .linhas > div, .insta h2, .insta .faixa > p, .celular, .insta-acoes, .contato-texto > *`);
+  const olho = new IntersectionObserver(vistos => {
+    vistos.filter(v => v.isIntersecting).forEach((v, i) => {
+      v.target.style.setProperty('--atraso', `${Math.min(i, 6) * 0.09}s`);
+      v.target.classList.add('visto');
+      olho.unobserve(v.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  alvos.forEach(el => { el.classList.add('surge'); if (el.matches(fotos)) el.classList.add('foto'); olho.observe(el); });
+}
